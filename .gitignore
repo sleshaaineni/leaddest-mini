@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+leaddesk.db
+leaddesk.db-wal
+leaddesk.db-shm
+.DS_Store
+*.log

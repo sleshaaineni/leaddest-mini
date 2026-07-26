@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadDesk Mini — Lead Capture & Management Platform</title>
+  <meta name="description" content="Full Stack Lead Management Platform built for Digital Heroes Training Task">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon">⚡</div>
+        <span class="brand-name">LeadDesk <span>Mini</span></span>
+      </div>
+
+      <nav class="nav-links">
+        <button id="navLandingBtn" class="nav-btn active">Public Landing</button>
+        <button id="navAdminBtn" class="nav-btn">Admin Portal</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+    <!-- VIEW 1: PUBLIC LANDING PAGE & LEAD FORM -->
+    <section id="landingView" class="view-section">
+      <div class="hero-header">
+        <div class="tag-pill">Full Stack Role 04</div>
+        <h1>Scale Your Growth with High-Converting Leads</h1>
+        <p class="hero-subtitle">Connect with our strategic growth team. Submit your project requirements below to receive a custom proposal within 24 hours.</p>
+      </div>
+
+      <!-- Lead Capture Form Card -->
+      <div class="form-card">
+        <div class="form-header">
+          <h2>Start a Project</h2>
+          <p>Fill out the details below to capture your lead into LeadDesk Mini.</p>
+        </div>
+
+        <form id="leadForm" novalidate>
+          <div class="form-group">
+            <label for="leadName">Full Name <span class="required">*</span></label>
+            <input type="text" id="leadName" placeholder="e.g. Alex Morgan" required />
+            <span class="field-error" id="errName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="leadEmail">Work Email <span class="required">*</span></label>
+            <input type="email" id="leadEmail" placeholder="alex@company.com" required />
+            <span class="field-error" id="errEmail"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="leadBudget">Budget Range <span class="required">*</span></label>
+            <select id="leadBudget" required>
+              <option value="">Select Estimated Budget...</option>
+              <option value="$1k - $5k">$1k - $5k</option>
+              <option value="$5k - $15k">$5k - $15k</option>
+              <option value="$15k - $50k">$15k - $50k</option>
+              <option value="$50k+">$50k+</option>
+            </select>
+            <span class="field-error" id="errBudget"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="leadMessage">Project Message <span class="required">*</span></label>
+            <textarea id="leadMessage" rows="4" placeholder="Tell us about your project goals and timeline..." required></textarea>
+            <span class="field-error" id="errMessage"></span>
+          </div>
+
+          <button type="submit" id="submitLeadBtn" class="btn-submit">
+            <span class="btn-text">Submit Lead Proposal</span>
+            <div class="spinner hidden" id="leadSpinner"></div>
+          </button>
+        </form>
+
+        <div id="formSuccessAlert" class="alert alert-success hidden">
+          🎉 Lead successfully submitted! Check the Admin Portal to view your lead in real-time.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ADMIN LOGIN -->
+    <section id="loginView" class="view-section hidden">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-badge">🔒 Restricted Admin Access</div>
+          <h2>Admin Login</h2>
+          <p>Please authenticate to access lead pipeline records.</p>
+        </div>
+
+        <div class="test-creds-box">
+          <span class="creds-title">🔑 Evaluation Credentials:</span>
+          <div>Username: <code>admin</code></div>
+          <div>Password: <code>AdminPass123!</code></div>
+          <button type="button" id="fillCredsBtn" class="btn-sm">Auto-Fill Credentials</button>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="adminUsername">Username</label>
+            <input type="text" id="adminUsername" placeholder="admin" required />
+          </div>
+
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="••••••••" required />
+          </div>
+
+          <div id="loginError" class="alert alert-error hidden"></div>
+
+          <button type="submit" id="loginBtn" class="btn-primary-full">
+            <span class="btn-text">Log In to Admin Dashboard</span>
+            <div class="spinner hidden" id="loginSpinner"></div>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ADMIN DASHBOARD -->
+    <section id="adminDashboardView" class="view-section hidden">
+      <div class="admin-topbar">
+        <div>
+          <h2>Lead Pipeline Dashboard</h2>
+          <p class="topbar-subtitle">Logged in as <strong id="adminUserDisplay">admin</strong></p>
+        </div>
+        <button id="logoutBtn" class="btn-secondary">Logout</button>
+      </div>
+
+      <!-- Stats Metrics Grid -->
+      <div class="metrics-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Submissions</span>
+          <span class="stat-value" id="statTotal">0</span>
+        </div>
+        <div class="stat-card new-card">
+          <span class="stat-label">New Leads</span>
+          <span class="stat-value" id="statNew">0</span>
+        </div>
+        <div class="stat-card contacted-card">
+          <span class="stat-label">Contacted</span>
+          <span class="stat-value" id="statContacted">0</span>
+        </div>
+        <div class="stat-card closed-card">
+          <span class="stat-label">Closed</span>
+          <span class="stat-value" id="statClosed">0</span>
+        </div>
+      </div>
+
+      <!-- Filter Controls & Search -->
+      <div class="filter-bar">
+        <div class="search-input-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" placeholder="Search by name, email, or message..." />
+        </div>
+
+        <div class="status-tabs">
+          <button class="tab-btn active" data-status="all">All Statuses</button>
+          <button class="tab-btn" data-status="New">New</button>
+          <button class="tab-btn" data-status="Contacted">Contacted</button>
+          <button class="tab-btn" data-status="Closed">Closed</button>
+        </div>
+      </div>
+
+      <!-- Leads Table -->
+      <div class="table-container">
+        <table class="leads-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Lead Name & Email</th>
+              <th>Budget Range</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody">
+            <tr>
+              <td colspan="7" class="table-empty">Loading lead records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Required Footer Credit -->
+  <footer class="app-footer">
+    <p><a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" id="credit-link">Built for Digital Heroes Training Task</a></p>
+    <p class="copyright">LeadDesk Mini v1.0 • Full Stack Development (Role 04)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
